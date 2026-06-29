@@ -62,6 +62,35 @@ You do a literature review the normal way, but each step is an AI specialist you
 
 `/research status` tells you where you are and what to do next; `/research continue` (or `new`) conducts the whole loop, pausing at every gate. The agents never message each other — they **communicate through shared state** (your notes + the knowledge graph + Zotero), which is what keeps the system accurate. See **[docs/architecture.md](docs/architecture.md)**.
 
+## The vault — where everything lives
+
+Your whole project is plain Markdown in one Obsidian vault. The numbered folders encode a paper's journey
+from raw capture to cited prose (full guide: **[docs/vault.md](docs/vault.md)**):
+
+| Folder | Role | Filled by |
+|--------|------|-----------|
+| `CLAUDE.md` (root) | **North star** — topic, research questions, scope (read by every AI session). *Fill first.* | you |
+| `00 Inbox/` | Quick capture + where `/discover` drops shortlists | you · Scout |
+| `01 Papers/` | The **PDF files** (one per paper, named by citekey) | `/sync-library` |
+| `02 Literature Notes/` | **One note per paper** — `status`/`tier` + Method/Strengths/Applicability; also Reading List + Triage Board | `/sync-library` · `/analyze-paper` |
+| `03 Permanent Notes/` | **Your own ideas**, in your words (not a paper's) | you |
+| `04 MOCs/` | Hub notes: MOC Home, the **Synthesis**, the Knowledge Graph dashboard | Synthesizer |
+| `05 Dissertation/` | Your **chapter drafts** | `/draft` |
+| `06 Instructions/` | **Memory** — Project Log, Session Context & Restore, methodology notes | agents · you |
+| `07 Concepts/` | The **knowledge graph** (methods · evals · gaps · contributions) | `/map-concepts` |
+| `99 Daily/` | Daily log | you |
+| `_templates/` | Note blueprints | — |
+
+**Dashboards** (open in Reading view): **Dashboard** (overview + next step), **Paper Triage Board** (by tier),
+**Reading List** (by status), **Knowledge Graph** (concepts + open gaps).
+
+**How a paper flows:**
+```
+CLAUDE.md → /discover → 00 Inbox → /screen → add to Zotero → /sync-library → 01 Papers + 02 Literature Notes
+→ /analyze-paper → /map-concepts → 07 Concepts → 04 Synthesis → /draft → 05 Dissertation → /verify-draft
+```
+Your thinking lives in `03`, memory in `06`, and the Dashboard shows the state of everything.
+
 ## Install
 
 Two ways (full step-by-step, both methods: **[docs/installation.md](docs/installation.md)**):
