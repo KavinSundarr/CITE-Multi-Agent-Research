@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local config written by setup.py (machine-specific paths)
+research-os.config.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

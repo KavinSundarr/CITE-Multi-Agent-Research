@@ -1,0 +1,33 @@
+# Prerequisites
+
+Research OS orchestrates tools you run yourself. You'll need these installed first — all free except a
+Claude plan. It's "bring your own tools + AI key": nothing is hosted, nothing leaves your machine.
+
+## Required
+
+| Tool | Why | Notes |
+|------|-----|-------|
+| [Obsidian](https://obsidian.md) | The vault (your knowledge base) | Free. Desktop. |
+| [Claudian](https://github.com/YishenTu/claudian) | Claude **inside** Obsidian — runs the commands/agents | Community plugin. Desktop-only. |
+| A Claude plan or API key | Powers the agents | Claude Pro/Max subscription or an Anthropic API key |
+| [Zotero](https://www.zotero.org) 7+ | Reference manager — the single source of truth | Free |
+| [Better BibTeX](https://retorque.re/zotero-better-bibtex/) | Stable citation keys + the JSON-RPC the sync uses | Zotero add-on |
+| [Zotero Integration](https://github.com/obsidian-community/obsidian-zotero-integration) | Imports papers into the vault | Obsidian community plugin |
+| [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | Powers the dashboards (enable JS queries) | Obsidian community plugin |
+| [Python](https://www.python.org) 3.10+ | The sync/helper scripts | |
+| [uv](https://docs.astral.sh/uv/) | Installs/runs the Semantic Scholar MCP server | |
+| [git](https://git-scm.com) | Install + version history (restore points) | |
+
+## Optional
+
+| Tool | Why |
+|------|-----|
+| Zotero browser connector | One-click saving of papers (incl. paywalled, with institutional login) |
+| A free [Semantic Scholar API key](https://www.semanticscholar.org/product/api) | Higher discovery rate limits (works without it) |
+| [Syncthing](https://syncthing.net) | Sync the vault to mobile |
+
+## Platform notes
+
+Developed and tested on Windows. The scripts are cross-platform Python; `setup.py` auto-detects paths
+(Obsidian config, Zotero data dir). The Semantic Scholar MCP install via `uv tool install` works on all
+platforms. Paths and the MCP launch command are written into a local config — nothing is hardcoded.
