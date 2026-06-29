@@ -24,11 +24,10 @@ tags: [meta, workflow]
 ## The procedure
 
 ### Phase 1 — Collect
-Capture in Zotero → import to a Literature Note (`Ctrl+P → Zotero Integration: Literature Note`).
-New papers start `status: to-read`, `tier: unranked`, `analyzed: false`.
-Then **pull the full PDFs into the vault**: run `python scripts/sync_zotero_pdfs.py`. It copies each
-Zotero PDF to `01 Papers/<citekey>.pdf` and adds a `pdf:` link to the note — so `/analyze-paper` reads
-the *full text*, not just the abstract. (PDFs are git-ignored but sync to mobile via Syncthing.)
+Papers enter through **Zotero** (the single source of truth). `/sync-library` then mirrors them into the
+vault — creating a note and copying the **full PDF** to `01 Papers/<citekey>.pdf` (so `/analyze-paper`
+reads the full text, not just the abstract), using Zotero's exact Better BibTeX citekeys. New papers start
+`status: to-read`, `tier: unranked`, `analyzed: false`. (PDFs are git-ignored; they sync to mobile via Syncthing.)
 
 **Zotero is the single source of truth; the vault mirrors it.** One easy funnel:
 1. **Find** — `/discover <topic>` (Scout suggests papers with their arXiv ids / DOIs).
