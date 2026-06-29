@@ -12,7 +12,7 @@ Usage:
   python setup.py --new   "/path/vault" # create a new vault folder and install
   python setup.py --zotero "/path/Zotero" --no-mcp
 """
-import argparse, json, os, platform, shutil, subprocess, sys
+import argparse, json, os, platform, shutil, subprocess, sys, urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
@@ -21,6 +21,12 @@ SCRIPTS_SRC = REPO / "scripts"
 COMMANDS_SRC = REPO / ".claude" / "commands"
 AGENTS_SRC = REPO / ".claude" / "agents"
 MCP_GIT = "git+https://github.com/FujishigeTemma/semantic-scholar-mcp"
+OBSIDIAN_PLUGINS = {
+    "realclaudian": "YishenTu/claudian",
+    "dataview": "blacksmithgu/obsidian-dataview",
+    "obsidian-zotero-desktop-connector": "obsidian-community/obsidian-zotero-integration",
+}
+BBT_REPO = "retorquere/zotero-better-bibtex"
 WIN = platform.system() == "Windows"
 
 
@@ -121,22 +127,82 @@ def configure_zotero(vault, args):
     info(f"wrote .research-os.json (zotero_dir = {zd})")
 
 
-def next_steps(vault):
+def next_steps(vault, args):
+    step2 = ("Community plugins were downloaded + enabled. In Obsidian: Settings -> Community plugins ->\n"
+             "     turn ON community plugins, then restart. Also turn ON Dataview's 'Enable JavaScript Queries'."
+             if args.plugins else
+             "Settings -> Community plugins -> install + enable Claudian, Zotero Integration, and Dataview\n"
+             "     (also turn ON Dataview's 'Enable JavaScript Queries').")
+    step3 = ("In Zotero: Tools -> Plugins -> gear -> Install Plugin From File -> pick the .xpi in your vault."
+             if args.bbt else
+             "In Zotero: install the Better BibTeX add-on.")
     print(f"""
 [OK] Research OS installed into:  {vault}
 
 Next steps (the parts that need a GUI):
   1. Open this folder as a vault in Obsidian (Open folder as vault).
-  2. Settings -> Community plugins -> install + enable:
-       - Claudian            (Claude inside Obsidian - runs the commands)
-       - Zotero Integration  (imports papers)
-       - Dataview            (dashboards - also turn ON "Enable JavaScript Queries")
-  3. In Zotero: install the Better BibTeX add-on.
+  2. {step2}
+  3. {step3}
   4. Open CLAUDE.md and fill in your topic, research questions, and scope.
   5. Restart Obsidian, then run:  /research status
 
 Full guide: README.md and docs/ in this repo.
 """)
+
+
+def _gh_latest(repo):
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/latest",
+                                 headers={"User-Agent": "research-os-setup"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def _download(url, dest):
+    req = urllib.request.Request(url, headers={"User-Agent": "research-os-setup"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        dest.write_bytes(r.read())
+
+
+def install_obsidian_plugins(vault):
+    info("installing Obsidian community plugins into the vault…")
+    pdir = vault / ".obsidian" / "plugins"
+    enabled = []
+    for pid, repo in OBSIDIAN_PLUGINS.items():
+        try:
+            rel = _gh_latest(repo)
+            assets = {a["name"]: a["browser_download_url"] for a in rel.get("assets", [])}
+            target = pdir / pid
+            target.mkdir(parents=True, exist_ok=True)
+            got_main = False
+            for name in ("manifest.json", "main.js", "styles.css"):
+                if name in assets:
+                    _download(assets[name], target / name)
+                    got_main = got_main or name == "main.js"
+            if got_main:
+                enabled.append(pid); info(f"  + {pid} ({rel.get('tag_name','')})")
+            else:
+                info(f"  ! {pid}: no main.js asset — install from Obsidian's plugin browser instead")
+        except Exception as e:
+            info(f"  ! {pid}: {e} — install from Obsidian's plugin browser instead")
+    if enabled:
+        cpj = vault / ".obsidian" / "community-plugins.json"
+        existing = json.loads(cpj.read_text(encoding="utf-8")) if cpj.exists() else []
+        merged = list(dict.fromkeys(existing + enabled))
+        cpj.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+        info(f"  enabled {len(enabled)} plugins (turn on community plugins in Obsidian once, then restart)")
+
+
+def stage_better_bibtex(vault):
+    info("staging Better BibTeX (.xpi)…")
+    try:
+        rel = _gh_latest(BBT_REPO)
+        xpi = next((a for a in rel.get("assets", []) if a["name"].endswith(".xpi")), None)
+        if not xpi:
+            info("  ! no .xpi asset found"); return
+        _download(xpi["browser_download_url"], vault / xpi["name"])
+        info(f"  saved {xpi['name']} into the vault — in Zotero: Tools -> Plugins -> gear -> Install Plugin From File")
+    except Exception as e:
+        info(f"  ! could not fetch Better BibTeX: {e}")
 
 
 def main():
@@ -145,6 +211,8 @@ def main():
     ap.add_argument("--new", help="create a new vault folder at this path and install")
     ap.add_argument("--zotero", help="Zotero data directory (if not ~/Zotero)")
     ap.add_argument("--no-mcp", action="store_true", help="skip installing the Semantic Scholar MCP server")
+    ap.add_argument("--plugins", action="store_true", help="download + enable the Obsidian community plugins into the vault")
+    ap.add_argument("--bbt", action="store_true", help="download the Better BibTeX .xpi into the vault (install it in Zotero manually)")
     args = ap.parse_args()
 
     try:
@@ -166,7 +234,11 @@ def main():
     exe = None if args.no_mcp else install_mcp()
     write_mcp_json(vault, exe)
     configure_zotero(vault, args)
-    next_steps(vault)
+    if args.plugins:
+        install_obsidian_plugins(vault)
+    if args.bbt:
+        stage_better_bibtex(vault)
+    next_steps(vault, args)
 
 
 if __name__ == "__main__":

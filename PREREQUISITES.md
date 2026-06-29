@@ -3,6 +3,10 @@
 Research OS orchestrates tools you run yourself. You'll need these installed first — all free except a
 Claude plan. It's "bring your own tools + AI key": nothing is hosted, nothing leaves your machine.
 
+> **Tip:** `bootstrap.ps1` (Windows) / `bootstrap.sh` (macOS/Linux) install most of this automatically via
+> your OS package manager and auto-install the Obsidian plugins + stage Better BibTeX. This list is for
+> manual setup and reference.
+
 ## Required
 
 | Tool | Why | Notes |

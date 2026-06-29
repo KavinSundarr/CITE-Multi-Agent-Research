@@ -40,15 +40,28 @@ Plus a live **Dashboard** (Dataview) over the whole project.
 
 ## Install
 
+**Quickest — bootstrap (installs the prerequisites too):**
 ```bash
-git clone https://github.com/<you>/research-os
+git clone https://github.com/KavinSundarr/research-os
 cd research-os
-python setup.py   # detects your Obsidian + Zotero, installs the MCP server, scaffolds a vault
+# Windows:
+powershell -ExecutionPolicy Bypass -File bootstrap.ps1
+# macOS / Linux:
+bash bootstrap.sh
+```
+This installs Obsidian, Zotero, Python, git, and uv, auto-installs the Obsidian community plugins, stages
+Better BibTeX, installs the MCP server, and scaffolds a vault. A few GUI steps remain (open the vault, turn
+on community plugins, install Better BibTeX in Zotero, sign into Claude).
+
+**Already have the tools?** Just scaffold a vault:
+```bash
+python setup.py            # interactive; or --new <path> / --vault <path>
 ```
 
-Or install the AI commands as a Claude Code plugin (see `docs/plugin.md`).
+**Terminal Claude Code user?** Install the AI commands as a plugin — see [docs/plugin.md](docs/plugin.md).
 
-See [PREREQUISITES.md](PREREQUISITES.md) for the (mostly free) tools you'll need first.
+See [PREREQUISITES.md](PREREQUISITES.md) for the tools, [docs/commands.md](docs/commands.md) for the full
+command reference, and [docs/architecture.md](docs/architecture.md) for how it works.
 
 ## How it works
 
