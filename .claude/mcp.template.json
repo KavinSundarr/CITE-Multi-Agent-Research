@@ -1,0 +1,10 @@
+{
+  "_comment": "Copy to .claude/mcp.json in your vault (setup.py does this and fills in the real path). The Semantic Scholar MCP server is installed by setup.py via `uv tool install`; SEMANTIC_SCHOLAR_MCP_PATH is the absolute path to the installed semantic-scholar-mcp executable.",
+  "mcpServers": {
+    "semantic-scholar": {
+      "type": "stdio",
+      "command": "{{SEMANTIC_SCHOLAR_MCP_PATH}}",
+      "args": ["serve"]
+    }
+  }
+}
