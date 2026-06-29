@@ -2,48 +2,53 @@
 title: START HERE
 tags: [meta, home]
 ---
-# 🧠 Dissertation Second Brain — Start Here
+# 🧠 Research OS — Start Here
 
-This vault is your dissertation knowledge base. Everything is plain markdown, stored locally — nothing is ever lost. The goal is not to *file* notes, but to *link* them so you (and Claude) can always find the context later.
+This vault is your research knowledge base **and** an AI literature-review pipeline. Everything is plain
+Markdown stored locally. You run AI **commands** (in the Claudian sidebar); each one *recommends* and **you
+confirm**. Start by filling in [[CLAUDE]] with your topic, research questions, and scope.
 
-## The system in one minute
+## The pipeline in one minute
 
-Three note types do most of the work:
+```
+/research status     ← where am I? what's the best next step?
+/discover <topic>    → finds papers (saved to 00 Inbox)
+/screen              → Include / Maybe / Exclude vs your scope
+  (add the keepers to Zotero, then…)
+/sync-library        → mirrors Zotero into the vault (notes + PDFs)
+/analyze-paper <ck>  → reads the full PDF, sets an importance tier
+/map-concepts <ck>   → wires it into the Knowledge Graph
+/draft <section>     → cited draft, grounded only in your notes
+/verify-draft <sec>  → fact-checks the draft against its sources
+```
+`/research continue` (or `new`) conducts the whole loop for you, pausing at every gate.
 
-| Type | Folder | What goes in it |
-|------|--------|-----------------|
-| **Literature note** | `02 Literature Notes/` | One note per paper — your summary, key claims, quotes, your take |
-| **Permanent note** | `03 Permanent Notes/` | One *idea* in your own words, source-independent |
-| **MOC (Map of Content)** | `04 MOCs/` | Index/hub note that links out to a cluster of notes |
+## What's in the vault
 
-**The golden rule:** every note links to at least one other note with `[[double brackets]]`. That web of links *is* the second brain.
+| Folder | Role | Filled by |
+|--------|------|-----------|
+| `00 Inbox/` | quick capture + `/discover` shortlists | you · Scout |
+| `01 Papers/` | the PDF files (one per paper, by citekey) | `/sync-library` |
+| `02 Literature Notes/` | **one note per paper** — `status`/`tier` + Method/Strengths/Applicability. Also [[Reading List]] + [[Paper Triage Board]] | `/sync-library` · `/analyze-paper` |
+| `03 Permanent Notes/` | **your own ideas**, in your words (not a paper's) | you |
+| `04 MOCs/` | hub notes: [[MOC - Home]], the Synthesis, [[Knowledge Graph]] | Synthesizer |
+| `05 Dissertation/` | your chapter drafts | `/draft` |
+| `06 Instructions/` | memory: Project Log, Session Context, methodology | agents · you |
+| `07 Concepts/` | the **knowledge graph** (methods · evals · gaps · contributions) | `/map-concepts` |
+| `99 Daily/` | daily log | you |
+| `_templates/` | note blueprints | — |
 
-## Folders
+**Dashboards** (open in Reading view, `Ctrl+E`): [[Dashboard]] (overview + next step), [[Paper Triage Board]]
+(by tier), [[Reading List]] (by status), [[Knowledge Graph]] (concepts + open gaps).
 
-- `00 Inbox/` — dump any thought here fast, organize later. Never lose an idea.
-- `01 Papers/` — store PDFs here.
-- `02 Literature Notes/` — one summary note per paper. See [[Reading List]].
-- `03 Permanent Notes/` — your distilled ideas, in your own words.
-- `04 MOCs/` — hub notes. Start at [[MOC - Home]].
-- `05 Dissertation/` — actual chapter drafts.
-- `06 Instructions/` — supervisor notes, methodology, requirements.
-- `99 Daily/` — daily log.
-- `_templates/` — note templates (Paper Note, Permanent Note, MOC, Daily Note).
+## How a paper flows
+`CLAUDE.md` → `/discover` → **00 Inbox** → `/screen` → add to Zotero → `/sync-library` → **01 Papers** +
+**02 Literature Notes** → `/analyze-paper` → `/map-concepts` → **07 Concepts** → Synthesis (**04**) →
+`/draft` → **05 Dissertation** → `/verify-draft`. Your thinking lives in **03**, memory in **06**.
 
-## Daily workflow
+## Golden rules
+- **Link notes** with `[[double brackets]]` — that web of links is what makes the vault (and the AI) smart.
+- **Zotero is the source of truth** — always add papers there, then `/sync-library`. Never add "only to the vault".
+- **You decide.** The AI recommends tiers, drafts, and edits; you confirm. It cites every claim — keep it honest.
 
-1. **Capture** → anything into `00 Inbox/` or today's daily note.
-2. **Process a paper** → drop PDF in `01 Papers/`, make a Literature Note from the `Paper Note` template, pull out 1–3 Permanent Notes, link them to a MOC.
-3. **Connect** → every new note gets at least one `[[link]]`.
-4. **Synthesize** → use Claude (Claudian sidebar) to draft and find gaps.
-
-## Using Claude (Claudian) as your retrieval engine
-
-Your whole vault is Claude's working directory, so it can read and reason across *every* note at once. Try asking it:
-
-- "Read everything in `02 Literature Notes/` and group the papers by theme."
-- "Summarize the new PDF in `01 Papers/` into my Paper Note template format."
-- "Draft a related-work paragraph from my notes tagged #retrieval, and flag gaps I haven't covered."
-- "Which of my permanent notes contradict each other?"
-
-This is what stops context from living only in your head — it lives in the vault, and Claude retrieves it on demand.
+New here? Run **`/research status`** and it'll tell you exactly what to do next.
