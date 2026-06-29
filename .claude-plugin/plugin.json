@@ -1,0 +1,11 @@
+{
+  "name": "research-os",
+  "version": "1.0.0",
+  "description": "An agentic literature-review pipeline — discover, screen, analyze, map, synthesize, draft and verify papers, human-gated, over your notes and Zotero.",
+  "author": { "name": "Kavin Sundar" },
+  "homepage": "https://github.com/KavinSundarr/research-os",
+  "license": "MIT",
+  "keywords": ["research", "literature-review", "obsidian", "zotero", "agents", "academic"],
+  "commands": ["./.claude/commands"],
+  "agents": ["./.claude/agents"]
+}

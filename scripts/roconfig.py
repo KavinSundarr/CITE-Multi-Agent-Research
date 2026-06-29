@@ -12,7 +12,20 @@ setup.py writes <vault>/.research-os.json if Zotero isn't at the default locatio
 import json, os, sys
 from pathlib import Path
 
-VAULT = Path(os.environ.get("RESEARCH_OS_VAULT") or Path(__file__).resolve().parent.parent)
+def _resolve_vault():
+    env = os.environ.get("RESEARCH_OS_VAULT")
+    if env:
+        return Path(env)
+    # When Claudian/Claude Code runs a command, the working directory IS the vault —
+    # this covers both the repo install (scripts/ in the vault) and the plugin install.
+    cwd = Path.cwd()
+    if (cwd / "CLAUDE.md").exists() or (cwd / ".obsidian").exists():
+        return cwd
+    # Fallback: repo-style install where scripts/ sits at the vault root.
+    return Path(__file__).resolve().parent.parent
+
+
+VAULT = _resolve_vault()
 
 
 def _zotero_dir():

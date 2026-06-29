@@ -5,8 +5,8 @@ argument-hint: (optional) --dry-run to preview without writing
 
 Reconcile the vault and Zotero so they hold the **same papers**. **Zotero should be open.**
 
-1. To preview first, run: `python scripts/sync_library.py --dry-run`  (writes nothing).
-2. To apply, run: `python scripts/sync_library.py`
+1. To preview first, run: `python "${CLAUDE_PLUGIN_ROOT:-$PWD}/scripts/sync_library.py" --dry-run`  (writes nothing).
+2. To apply, run: `python "${CLAUDE_PLUGIN_ROOT:-$PWD}/scripts/sync_library.py"`
    - **vault → Zotero:** a vault note not in Zotero is LINKED to an existing Zotero item (matched by DOI),
      or PUSHED into Zotero (connector) if it's genuinely new and has a DOI — never creating a duplicate.
    - **Zotero → vault:** a Zotero paper with no note gets a note + PDF created (exact Better BibTeX citekey);

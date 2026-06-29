@@ -155,7 +155,7 @@ def main():
     if not zotero_up():
         print("Zotero is NOT running — open it for sync. Running read-only audit instead.\n")
         import subprocess
-        subprocess.run([sys.executable, str(VAULT / "scripts" / "reconcile_library.py")]); return
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "reconcile_library.py")]); return
     print(("DRY RUN — no changes will be written.\n" if DRY else ""))
     zi = load_zotero()
     doi2zkey = {v["doi"]: k for k, v in zi.items() if v["doi"]}

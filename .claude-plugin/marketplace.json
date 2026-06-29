@@ -1,0 +1,11 @@
+{
+  "name": "research-os",
+  "owner": { "name": "Kavin Sundar" },
+  "plugins": [
+    {
+      "name": "research-os",
+      "source": "./",
+      "description": "Agentic research assistant — discover → screen → analyze → map → synthesize → draft → verify, human-gated, over Obsidian + Zotero."
+    }
+  ]
+}
