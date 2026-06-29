@@ -32,6 +32,18 @@ Zotero as the source of truth and mirrors it into the vault — so you never mai
 - Read + highlight PDFs in Zotero; those highlights flow into your notes on import.
 - Never add a paper "only to the vault" — always to Zotero, then `/sync-library`.
 
+## Zotero Connector — save papers from the browser
+**Role:** the browser extension that adds a paper (its PDF + metadata) to Zotero **in one click** from a
+journal page, arXiv, Google Scholar, or PubMed. It's the easiest way to feed your library — and the way to
+capture **paywalled** papers (it uses your logged-in institutional access).
+**How you use it:**
+- Install it once from [zotero.org/download/connectors](https://www.zotero.org/download/connectors)
+  (Chrome / Firefox / Edge / Safari) and pin the icon to your toolbar.
+- With Zotero **open**, browse to a paper and click the connector icon — it saves the item (and PDF where
+  available) into your library. Then run `/sync-library` to mirror it into the vault.
+- It pairs with `/discover`: the Scout hands you arXiv ids / DOIs — open them and click the connector (or
+  paste the id into Zotero's **Add by Identifier**).
+
 ## Better BibTeX — citekeys + the sync's data link
 **Role:** gives every paper a stable **citation key** (e.g. `lewis2020rag`) used to name notes
 (`02 Literature Notes/<citekey>.md`) and to cite in drafts (`[@citekey]`). It also exposes the local

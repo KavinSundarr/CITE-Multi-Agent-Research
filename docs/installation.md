@@ -77,8 +77,11 @@ These can't be scripted — they need the apps' UIs:
 5. **Set up Zotero Integration** — in Obsidian, Settings → Zotero Integration → add an Import Format:
    Output Path `02 Literature Notes/{{citekey}}.md`, Template `_templates/Zotero Literature Note.md`.
    (Details in [tools.md](tools.md).)
-6. **Sign into Claude in Claudian** — open the Claudian sidebar and authenticate (your Claude plan / API key).
-7. **Fill in `CLAUDE.md`** — open it and replace the placeholders with your topic, research questions, and scope.
+6. **Install the Zotero Connector** in your browser from
+   [zotero.org/download/connectors](https://www.zotero.org/download/connectors) and pin it — one-click saving
+   of papers to Zotero (including paywalled ones, via your institutional login).
+7. **Sign into Claude in Claudian** — open the Claudian sidebar and authenticate (your Claude plan / API key).
+8. **Fill in `CLAUDE.md`** — open it and replace the placeholders with your topic, research questions, and scope.
 
 ## Verify it works
 

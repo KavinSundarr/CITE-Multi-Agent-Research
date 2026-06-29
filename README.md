@@ -10,9 +10,6 @@ Its one defining idea: **every drafted sentence is grounded only in your own not
 **Who it's for:** MSc/PhD (and beyond) researchers who use Obsidian + Zotero and want AI help with
 discovery, synthesis, and *grounded* drafting — while keeping control of every decision.
 
-![Research OS demo](docs/demo.gif)
-<!-- TODO: record a 60–90s screen capture of one loop (/discover → /analyze-paper → /draft → /verify) and save it as docs/demo.gif -->
-
 ## What this is — and isn't
 
 - ✅ A **human-gated** assistant — every agent *recommends*; you confirm. It finds, screens, reads, maps,
@@ -96,7 +93,7 @@ for this workflow is in **[docs/tools.md](docs/tools.md)**.
 | Tool | Role here |
 |------|-----------|
 | [Obsidian](https://obsidian.md) + [Claudian](https://github.com/YishenTu/claudian) | the vault, and Claude *inside* it (runs the commands) |
-| [Zotero](https://www.zotero.org) + [Better BibTeX](https://retorque.re/zotero-better-bibtex/) | the reference library (source of truth) + stable citekeys |
+| [Zotero](https://www.zotero.org) + [Better BibTeX](https://retorque.re/zotero-better-bibtex/) + [Connector](https://www.zotero.org/download/connectors) | the reference library (source of truth), stable citekeys, and one-click saving from the browser |
 | [Zotero Integration](https://github.com/obsidian-community/obsidian-zotero-integration) | imports papers from Zotero into vault notes |
 | [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | powers the live dashboards |
 | [Semantic Scholar](https://www.semanticscholar.org/product/api) (MCP) | the discovery backend for `/discover` |
@@ -123,6 +120,7 @@ coverage. A worked walkthrough is in **[docs/extending.md](docs/extending.md)**.
 - **[installation.md](docs/installation.md)** — both install methods, step by step
 - **[commands.md](docs/commands.md)** — every command, args, examples
 - **[tools.md](docs/tools.md)** — each tool's role + how to use it here
+- **[vault.md](docs/vault.md)** — the vault's folders (00–07, 99) + dashboards, and how the workflow flows through them
 - **[architecture.md](docs/architecture.md)** — how the multi-agent system works
 - **[extending.md](docs/extending.md)** — customize it + integrate methods like STORM
 - **[plugin.md](docs/plugin.md)** — the Claude Code plugin channel
